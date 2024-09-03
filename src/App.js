@@ -11,6 +11,8 @@ function App() {
 
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);	
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({
@@ -22,11 +24,13 @@ function App() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    setIsSubmitting(true);	  
+
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 seconds timeout
 
     try {
-      const response = await fetch('https://fqpaygl5cg.execute-api.ap-southeast-2.amazonaws.com/default/grid_bot', {
+      const response = await fetch('http://13.54.71.77:5000/start_bot', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -44,7 +48,7 @@ function App() {
 
       const result = await response.json();
       console.log('Response from Lambda:', result);
-      alert('Form submitted successfully!');
+      alert('Form submitted successfully! Response:'+JSON.stringify(result));
     } catch (error) {
       if (error.name === 'AbortError') {
         console.error('Request timed out');
@@ -113,7 +117,7 @@ function App() {
             required
           />
         </div>
-        <button type="submit">Submit</button>
+        <button type="submit" disabled={isSubmitting}> {isSubmitting ? 'Submitting...' : 'Submit'} </button>
       </form>
     </div>
   );
