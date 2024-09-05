@@ -1,127 +1,37 @@
-import React, { useState } from 'react';
-import './App.css';
+import React from 'react';
+import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
+import './App.css'; 
 
-function App() {
-  const [formData, setFormData] = useState({
-    upperLimit: 0.0,
-    lowerLimit: 0.0,
-    grids: 0,
-    symboltoken: 0,
-    tradingsymbol: ''	
+// Import components (pages)
+import StartGrid from './components/StartGrid';
+import CloseAllOpenOrders from './components/CloseAllOpenOrders';
+import CloseAllPositions from './components/CloseAllPositions';
 
-  });
-
-  const [isSubmitting, setIsSubmitting] = useState(false);	
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value
-    });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    setIsSubmitting(true);	  
-
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 seconds timeout
-
-    try {
-      const response = await fetch('http://13.54.71.77:5000/start_bot', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-api-key': 'Cx1KIizcYmauU25Zhr8JT7a2NbGhrsDw1rcafoAd'
-        },
-        body: JSON.stringify(formData),
-        signal: controller.signal
-      });
-
-      clearTimeout(timeoutId);
-
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-
-      const result = await response.json();
-      console.log('Response from Lambda:', result);
-      alert('Form submitted successfully! Response:'+JSON.stringify(result));
-    } catch (error) {
-      if (error.name === 'AbortError') {
-        console.error('Request timed out');
-        alert('Request timed out');
-      } else {
-        console.error('Error:', error);
-        alert(`Error submitting form: ${error.message || 'Unknown error'}`);
-      }
-    }
-  };
-
-
+const App = () => {
   return (
-    <div className="App">
-      <h1>Grid Bot</h1>
-      <form onSubmit={handleSubmit}>
+    <Router>
+      <nav>
         <div>
-          <label>UpperLimit</label>
-          <input
-            type="number"
-            step="0.01"
-            name="upperLimit"
-            value={formData.upperLimit}
-            onChange={handleChange}
-            required
-          />
+          <Link to="/startgrid">
+            <button>Start Grid</button>
+          </Link>
+          <Link to="/closeallopenorders">
+            <button>Close All open orders for a Derivative</button>
+          </Link>
+          <Link to="/closeallpositions">
+            <button>Close All open orders and All positions for a Derivative</button>
+          </Link>
         </div>
-        <div>
-          <label>LowerLimit</label>
-          <input
-            type="number"
-            step="0.01"
-            name="lowerLimit"
-            value={formData.lowerLimit}
-            onChange={handleChange}
-            required
-          />
-        </div>
-        <div>
-          <label>Number of Grids</label>
-          <input
-            type="number"
-            name="grids"
-            value={formData.grids}
-            onChange={handleChange}
-            required
-          />
-        </div>
-	<div>
-          <label>Symbol Token</label>
-          <input
-            type="number"
-            name="symboltoken"
-            value={formData.symboltoken}
-            onChange={handleChange}
-            required
-          />
-        </div>
-	<div>
-          <label>Trading Symbol</label>
-          <input
-            type="text"
-            name="tradingsymbol"
-            value={formData.tradingsymbol}
-            onChange={handleChange}
-            required
-          />
-        </div>
-        <button type="submit" disabled={isSubmitting}> {isSubmitting ? 'Submitting...' : 'Submit'} </button>
-      </form>
-    </div>
+      </nav>
+
+      <Routes>
+        <Route path="/startgrid" element={<StartGrid />} />
+        <Route path="/closeallopenorders" element={<CloseAllOpenOrders />} />
+        <Route path="/closeallpositions" element={<CloseAllPositions />} />
+      </Routes>
+    </Router>
   );
-}
+};
 
 export default App;
 
