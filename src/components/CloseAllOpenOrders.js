@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 
 const CloseAllOpenOrders = () => {
   // Define the states for the form fields and button
-  const [symbolToken, setSymbolToken] = useState('');
   const [tradingSymbol, setTradingSymbol] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [responseMessage, setResponseMessage] = useState('');
@@ -19,11 +18,11 @@ const CloseAllOpenOrders = () => {
 
     // Construct the payload to send in the POST request
     const data = {
-      symbol_token: symbolToken,
-      trading_symbol: tradingSymbol
+      tradingsymbol: tradingSymbol
     };
 
-    try {
+    try {	
+      console.log(data);    
       // Make a POST request to the API
       const response = await fetch('http://13.54.71.77:5000/close_all_open_orders', {
         method: 'POST',
@@ -55,17 +54,6 @@ const CloseAllOpenOrders = () => {
     <div>
       <h2>Close All Open Orders</h2>
       <form onSubmit={handleSubmit}>
-        <div>
-          <label>
-            Symbol Token:
-            <input
-              type="number"
-              value={symbolToken}
-              onChange={(e) => setSymbolToken(e.target.value)}
-              required
-            />
-          </label>
-        </div>
         <div>
           <label>
             Trading Symbol:

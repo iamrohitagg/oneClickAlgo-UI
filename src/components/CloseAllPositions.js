@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 
 const CloseAllPositions = () => {
   // Define the states for the form fields and button
-  const [symbolToken, setSymbolToken] = useState('');
   const [tradingSymbol, setTradingSymbol] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -18,8 +17,7 @@ const CloseAllPositions = () => {
 
     // Construct the payload to send in the POST request
     const data = {
-      symbol_token: symbolToken,
-      trading_symbol: tradingSymbol
+      tradingsymbol: tradingSymbol
     };
 
     try {
@@ -51,17 +49,6 @@ const CloseAllPositions = () => {
     <div>
       <h2>Close All Positions</h2>
       <form onSubmit={handleSubmit}>
-        <div>
-          <label>
-            Symbol Token:
-            <input
-              type="number"
-              value={symbolToken}
-              onChange={(e) => setSymbolToken(e.target.value)}
-              required
-            />
-          </label>
-        </div>
         <div>
           <label>
             Trading Symbol:
