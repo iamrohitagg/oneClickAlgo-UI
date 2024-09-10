@@ -6,7 +6,8 @@ function StartGrid() {
     lowerLimit: 0.0,
     grids: 0,
     symboltoken: 0,
-    tradingsymbol: ''	
+    tradingsymbol: '',
+    lots: 0	  
 
   });
 
@@ -116,6 +117,16 @@ function StartGrid() {
             required
           />
         </div>
+	<div>
+          <label>Lots</label>
+          <input
+            type="number"
+            name="lots"
+            value={formData.lots}
+            onChange={handleChange}
+            required
+          />
+        </div>  
         <button type="submit" disabled={isSubmitting}> {isSubmitting ? 'Submitting...' : 'Submit'} </button>
       </form>
     </div>
