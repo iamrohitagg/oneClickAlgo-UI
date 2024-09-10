@@ -35,7 +35,11 @@ const App = () => {
             <Route path="/closeallopenorders" element={<CloseAllOpenOrders />} />
             <Route path="/closeallpositions" element={<CloseAllPositions />} />
           </Routes>
+
+	<div className="page-note">
+          For token symbols and trading symbols, go to <a href="https://margincalculator.angelbroking.com/OpenAPI_File/files/OpenAPIScripMaster.json" target="_blank">this link</a>.
         </div>
+       </div>  
       </div>
     </Router>
   );

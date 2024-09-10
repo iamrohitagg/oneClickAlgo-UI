@@ -52,10 +52,11 @@ body {
 
 .component-container {
   display: flex;
+  flex-direction: column; /* Stack items vertically */
   justify-content: center;
   align-items: center;
-  height: 100vh;
-  flex-grow: 1;
+  width: 100%; /* Full width to center the content */
+  padding-bottom: 20px; /* Add some padding at the bottom */
 }
 
 .shift-left .component-container {
@@ -66,7 +67,7 @@ body {
 form {
   display: flex;
   flex-direction: column;
-  gap: 15px; /* Space between inputs */
+  gap: 15px;
   padding: 20px;
   background-color: #ffffff;
   border: 1px solid #ddd;
@@ -115,5 +116,23 @@ form button:hover {
   font-size: 24px;
   font-weight: bold;
   margin-bottom: 20px;
+}
+
+/* Page Note */
+.page-note {
+  font-size: 14px;
+  color: #555;
+  margin-top: 20px; /* Adds space between the form and the note */
+  text-align: center;
+  width: 100%; /* Ensures the note takes up the full width of the page */
+}
+
+.page-note a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.page-note a:hover {
+  text-decoration: underline;
 }
 
