@@ -1,138 +1,160 @@
 /* App.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 body {
-  font-family: 'Arial', sans-serif;
+  font-family: 'Inter', sans-serif;
   margin: 0;
   padding: 0;
-  background-color: #f5f5f5;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  background-color: #f7f7f8;
+  color: #383a3e;
 }
 
 .app-container {
+  min-height: 100vh;
   display: flex;
-  justify-content: center; /* Initially center everything */
-  align-items: center; /* Center vertically */
-  width: 100%; /* Ensure it takes full width */
-  height: 100%; /* Ensure it takes full height */
+  justify-content: center;
+  align-items: center;
   transition: all 0.5s ease;
-  position: relative;
+}
+
+.content-wrapper {
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 40px;
+  width: 90%;
+  max-width: 1000px;
+  transition: all 0.5s ease;
+}
+
+.app-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1f2937;
+  text-align: center;
+  margin-bottom: 30px;
 }
 
 .button-container {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
   gap: 20px;
-  transition: transform 0.5s ease;
-  width: 300px; /* Fixed width to prevent disappearing */
-}
-
-.shift-left .button-container {
-  transform: translateX(-40%); /* Moves the button container to the left */
+  margin-bottom: 40px;
 }
 
 .menu-button {
-  background-color: #007bff;
+  background-color: #7c3aed;
   border: none;
   color: white;
-  padding: 15px 40px;
+  padding: 15px 25px;
   font-size: 16px;
+  font-weight: 600;
   border-radius: 8px;
   cursor: pointer;
-  min-width: 100%; /* Ensure the buttons stay aligned and consistent */
-  text-align: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  flex: 1;
+  min-width: 200px;
+  max-width: 300px;
 }
 
 .menu-button:hover {
-  background-color: #0056b3;
+  background-color: #6d28d9;
+  transform: translateY(-2px);
 }
 
 .component-container {
   display: flex;
-  flex-direction: column; /* Stack items vertically */
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  width: 100%; /* Full width to center the content */
-  padding-bottom: 20px; /* Add some padding at the bottom */
-}
-
-.shift-left .component-container {
-  justify-content: center;
+  width: 100%;
 }
 
 /* Form Container */
 form {
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  padding: 20px;
-  background-color: #ffffff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
-  width: 400px; /* Set fixed width for the form */
+  gap: 20px;
+  width: 100%;
+  max-width: 500px;
 }
 
 form label {
-  font-weight: bold;
-  margin-bottom: 5px;
+  font-weight: 600;
   font-size: 14px;
+  color: #4b5563;
 }
 
 form input {
-  padding: 10px;
+  padding: 12px;
   font-size: 14px;
-  border-radius: 4px;
-  border: 1px solid #ccc;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
   outline: none;
   width: 100%;
-  box-sizing: border-box; /* Makes sure padding doesn't affect the width */
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
 }
 
 form input:focus {
-  border-color: #007bff;
+  border-color: #7c3aed;
 }
 
 form button {
-  padding: 10px 20px;
-  background-color: #007bff;
+  padding: 12px 20px;
+  background-color: #7c3aed;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
   align-self: flex-start;
-  transition: background-color 0.3s ease;
 }
 
 form button:hover {
-  background-color: #0056b3;
+  background-color: #6d28d9;
+  transform: translateY(-2px);
 }
 
 .grid-bot-header {
   font-size: 24px;
-  font-weight: bold;
-  margin-bottom: 20px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #1f2937;
 }
 
 /* Page Note */
 .page-note {
   font-size: 14px;
-  color: #555;
-  margin-top: 20px; /* Adds space between the form and the note */
+  color: #6b7280;
+  margin-top: 30px;
   text-align: center;
-  width: 100%; /* Ensures the note takes up the full width of the page */
+  width: 100%;
 }
 
 .page-note a {
-  color: #007bff;
+  color: #7c3aed;
   text-decoration: none;
+  transition: color 0.3s ease;
 }
 
 .page-note a:hover {
+  color: #6d28d9;
   text-decoration: underline;
 }
 
+@media (max-width: 768px) {
+  .content-wrapper {
+    padding: 30px;
+  }
+
+  .app-title {
+    font-size: 28px;
+  }
+
+  .menu-button {
+    min-width: 100%;
+  }
+}
