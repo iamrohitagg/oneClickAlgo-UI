@@ -1,6 +1,8 @@
-import React, { useState } from 'react'
+import React, { useState } from 'react';
+import { useSpring, animated } from 'react-spring';
+import './StartGrid.css';
 
-function StartGrid() {
+function StartGrid({ onClose, onSubmit }) {
   const [formData, setFormData] = useState({
     upperLimit: 0.0,
     lowerLimit: 0.0,
@@ -8,10 +10,14 @@ function StartGrid() {
     symboltoken: 0,
     tradingsymbol: '',
     lots: 0	  
-
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);	
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const animation = useSpring({
+    from: { opacity: 0, transform: 'translateY(-50px)' },
+    to: { opacity: 1, transform: 'translateY(0)' },
+  });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -23,7 +29,6 @@ function StartGrid() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     setIsSubmitting(true);	  
 
     const controller = new AbortController();
@@ -48,90 +53,97 @@ function StartGrid() {
 
       const result = await response.json();
       console.log('Response from Lambda:', result);
-      alert('Form submitted successfully! Response:'+JSON.stringify(result));
+      alert('Grid bot started successfully! Response: ' + JSON.stringify(result));
+      onSubmit(); // Redirect to OrderHistoryPositions component
     } catch (error) {
       if (error.name === 'AbortError') {
         console.error('Request timed out');
         alert('Request timed out');
       } else {
         console.error('Error:', error);
-        alert(`Error submitting form: ${error.message || 'Unknown error'}`);
+        alert(`Error starting grid bot: ${error.message || 'Unknown error'}`);
       }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
-
   return (
-    <div className="StartGrid">
-      <h1>Grid Bot</h1>
+    <animated.div style={animation} className="start-grid">
+      <h2>Start Grid Bot</h2>
       <form onSubmit={handleSubmit}>
-        <div>
-          <label>UpperLimit</label>
+        <div className="form-group">
+          <label htmlFor="upperLimit">Upper Limit</label>
           <input
             type="number"
             step="0.01"
+            id="upperLimit"
             name="upperLimit"
             value={formData.upperLimit}
             onChange={handleChange}
             required
           />
         </div>
-        <div>
-          <label>LowerLimit</label>
+        <div className="form-group">
+          <label htmlFor="lowerLimit">Lower Limit</label>
           <input
             type="number"
             step="0.01"
+            id="lowerLimit"
             name="lowerLimit"
             value={formData.lowerLimit}
             onChange={handleChange}
             required
           />
         </div>
-        <div>
-          <label>Number of Grids</label>
+        <div className="form-group">
+          <label htmlFor="grids">Number of Grids</label>
           <input
             type="number"
+            id="grids"
             name="grids"
             value={formData.grids}
             onChange={handleChange}
             required
           />
         </div>
-	<div>
-          <label>Symbol Token</label>
+        <div className="form-group">
+          <label htmlFor="symboltoken">Symbol Token</label>
           <input
             type="number"
+            id="symboltoken"
             name="symboltoken"
             value={formData.symboltoken}
             onChange={handleChange}
             required
           />
         </div>
-	<div>
-          <label>Trading Symbol</label>
+        <div className="form-group">
+          <label htmlFor="tradingsymbol">Trading Symbol</label>
           <input
             type="text"
+            id="tradingsymbol"
             name="tradingsymbol"
             value={formData.tradingsymbol}
             onChange={handleChange}
             required
           />
         </div>
-	<div>
-          <label>Lots</label>
+        <div className="form-group">
+          <label htmlFor="lots">Lots</label>
           <input
             type="number"
+            id="lots"
             name="lots"
             value={formData.lots}
             onChange={handleChange}
             required
           />
         </div>  
-        <button type="submit" disabled={isSubmitting}> {isSubmitting ? 'Submitting...' : 'Submit'} </button>
+        <button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Starting...' : 'Start Grid Bot'}</button>
       </form>
-    </div>
+    </animated.div>
   );
 }
 
 export default StartGrid;
-

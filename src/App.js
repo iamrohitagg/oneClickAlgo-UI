@@ -1,50 +1,78 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
-import './App.css'; 
+import './App.css';
 
-// Import components (pages)
+// Import components
 import StartGrid from './components/StartGrid';
 import CloseAllOpenOrders from './components/CloseAllOpenOrders';
 import CloseAllPositions from './components/CloseAllPositions';
+import OrderHistoryPositions from './components/OrderHistoryPositions';
+import AlgorithmDescription from './components/AlgorithmDescription';
 
 const App = () => {
-  const [clicked, setClicked] = useState(false);
+  const [activeComponent, setActiveComponent] = useState(null);
+  const [refreshOrderHistory, setRefreshOrderHistory] = useState(false);
 
-  const handleButtonClick = () => {
-    setClicked(true);
+  const openComponent = (component) => {
+    setActiveComponent(component);
+  };
+
+  const closeComponent = () => {
+    setActiveComponent(null);
+  };
+
+  const handleComponentSubmit = () => {
+    setActiveComponent(null);
+    setRefreshOrderHistory(prev => !prev);
   };
 
   return (
-    <Router>
-      <div className={`app-container ${clicked ? 'shift-left' : ''}`}>
-        <div className={`content-wrapper ${clicked ? 'shift-left' : ''}`}>
-          <h1 className="app-title">Grid Bot UI</h1>
-          <div className="button-container">
-            <Link to="/startgrid">
-              <button className="menu-button" onClick={handleButtonClick}>Start Grid</button>
-            </Link>
-            <Link to="/closeallopenorders">
-              <button className="menu-button" onClick={handleButtonClick}>Close All Open Orders</button>
-            </Link>
-            <Link to="/closeallpositions">
-              <button className="menu-button" onClick={handleButtonClick}>Close All Open Orders and Positions</button>
-            </Link>
+    <div className="app-container">
+      <header>
+        <h1>Grid Bot UI</h1>
+      </header>
+
+      <main>
+        <section className="intro-section">
+          <div className="algorithm-description">
+            <AlgorithmDescription />
           </div>
+        </section>
 
-          <div className="component-container">
-            <Routes>
-              <Route path="/startgrid" element={<StartGrid />} />
-              <Route path="/closeallopenorders" element={<CloseAllOpenOrders />} />
-              <Route path="/closeallpositions" element={<CloseAllPositions />} />
-            </Routes>
-
-            <div className="page-note">
-              For token symbols and trading symbols, visit <a href="https://margincalculator.angelbroking.com/OpenAPI_File/files/OpenAPIScripMaster.json" target="_blank" rel="noopener noreferrer">this link</a>.
+        <div className="main-content">
+          <section className="components">
+            <div className="component-button" onClick={() => openComponent('startgrid')}>
+              <h2>Start Grid</h2>
+              <p>Initialize and start a new grid trading bot</p>
             </div>
-          </div>  
+            <div className="component-button" onClick={() => openComponent('closeallopenorders')}>
+              <h2>Close All Open Orders</h2>
+              <p>Cancel all pending orders in the current grid</p>
+            </div>
+            <div className="component-button" onClick={() => openComponent('closeallpositions')}>
+              <h2>Close All Positions</h2>
+              <p>Exit all open positions in the current grid</p>
+            </div>
+          </section>
+
+          <OrderHistoryPositions refresh={refreshOrderHistory} />
         </div>
-      </div>
-    </Router>
+
+        {activeComponent && (
+          <div className="modal">
+            <div className="modal-content">
+              <button className="close-button" onClick={closeComponent}>&times;</button>
+              {activeComponent === 'startgrid' && <StartGrid onClose={closeComponent} onSubmit={handleComponentSubmit} />}
+              {activeComponent === 'closeallopenorders' && <CloseAllOpenOrders onClose={closeComponent} onSubmit={handleComponentSubmit} />}
+              {activeComponent === 'closeallpositions' && <CloseAllPositions onClose={closeComponent} onSubmit={handleComponentSubmit} />}
+            </div>
+          </div>
+        )}
+      </main>
+
+      <footer>
+        <p>For token symbols and trading symbols, visit <a href="https://margincalculator.angelbroking.com/OpenAPI_File/files/OpenAPIScripMaster.json" target="_blank" rel="noopener noreferrer">this link</a>.</p>
+      </footer>
+    </div>
   );
 };
 

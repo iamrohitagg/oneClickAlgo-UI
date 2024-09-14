@@ -1,27 +1,28 @@
 import React, { useState } from 'react';
+import { useSpring, animated } from 'react-spring';
+import './CloseAllPositions.css';
 
-const CloseAllPositions = () => {
-  // Define the states for the form fields and button
+const CloseAllPositions = ({ onClose, onSubmit }) => {
   const [tradingSymbol, setTradingSymbol] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [responseMessage, setResponseMessage] = useState('');
 
-  // Handle form submission
+  const animation = useSpring({
+    from: { opacity: 0, transform: 'translateY(-50px)' },
+    to: { opacity: 1, transform: 'translateY(0)' },
+  });
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Prevent multiple submissions
     if (isSubmitting) return;
-
-    // Mark form as submitting
     setIsSubmitting(true);
 
-    // Construct the payload to send in the POST request
     const data = {
       tradingsymbol: tradingSymbol
     };
 
     try {
-      // Make a POST request to the API
       const response = await fetch('http://13.54.71.77:5000/close_all_positions', {
         method: 'POST',
         headers: {
@@ -30,45 +31,44 @@ const CloseAllPositions = () => {
         body: JSON.stringify(data),
       });
 
-      // Handle the response
       const result = await response.json();
       if (response.ok) {
+        setResponseMessage(`Success: ${result.message}`);
         alert(`Success: ${result.message}`);
+        onSubmit(); // Redirect to OrderHistoryPositions component
       } else {
+        setResponseMessage(`Error: ${result.message}`);
         alert(`Error: ${result.message}`);
       }
     } catch (error) {
+      setResponseMessage(`Error: ${error.message}`);
       alert(`Error: ${error.message}`);
     } finally {
-      // Reset the submit button after the response
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div>
+    <animated.div style={animation} className="close-all-positions">
       <h2>Close All Positions</h2>
       <form onSubmit={handleSubmit}>
-        <div>
-          <label>
-            Trading Symbol:
-            <input
-              type="text"
-              value={tradingSymbol}
-              onChange={(e) => setTradingSymbol(e.target.value)}
-              required
-            />
-          </label>
+        <div className="form-group">
+          <label htmlFor="tradingSymbol">Trading Symbol</label>
+          <input
+            type="text"
+            id="tradingSymbol"
+            value={tradingSymbol}
+            onChange={(e) => setTradingSymbol(e.target.value)}
+            required
+          />
         </div>
-        <div>
-          <button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Submitting...' : 'Submit'}
-          </button>
-        </div>
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Closing Positions...' : 'Close All Positions'}
+        </button>
       </form>
-    </div>
+      {responseMessage && <p className="response-message">{responseMessage}</p>}
+    </animated.div>
   );
 };
 
 export default CloseAllPositions;
-

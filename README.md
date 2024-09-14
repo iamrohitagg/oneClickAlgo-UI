@@ -1,70 +1,33 @@
-# Getting Started with Create React App
+# Grid Bot UI
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project has been updated to address the following issues:
 
-## Available Scripts
+1. The navigation is now always expanded and doesn't cover the components.
+2. A new interactive animation has been added for the root path ("/").
+3. The OrderHistoryPositions component has been updated to correctly handle and display Positions and OrderBook data.
 
-In the project directory, you can run:
+## Testing the Changes
 
-### `npm start`
+To test the changes, follow these steps:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1. Make sure you have all the necessary dependencies installed. Run `npm install` in the project directory if you haven't done so recently.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+2. Start the development server by running `npm start` in the project directory.
 
-### `npm test`
+3. Open your browser and navigate to `http://localhost:3000` (or whatever port your React app is running on).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+4. You should see the new home page animation. The navigation menu should be visible on the left side of the screen and should remain expanded.
 
-### `npm run build`
+5. Click on the "Order History/Positions" link in the navigation menu.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+6. On the Order History/Positions page, you should see two tables: one for Positions and one for Orderbook. Each table should display multiple rows of data (assuming data is available from the API).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+7. Click the "Refresh" button to fetch new data and ensure that the tables update correctly.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+8. Test the responsiveness of the layout by resizing your browser window. The navigation should adjust its width on smaller screens, and the content should reflow accordingly.
 
-### `npm run eject`
+If you encounter any issues or if the changes don't meet your expectations, please provide feedback so that further adjustments can be made.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Note
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+These changes assume that the API endpoint (`http://13.54.71.77:5000/get_position`) is correct and returns data in the expected format. If you're using a different API or if the data format has changed, you may need to update the `fetchData` function in the `OrderHistoryPositions` component accordingly.
