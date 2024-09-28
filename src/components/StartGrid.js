@@ -7,9 +7,9 @@ function StartGrid({ onClose, onSubmit }) {
     upperLimit: 0.0,
     lowerLimit: 0.0,
     grids: 0,
-    symboltoken: 0,
     tradingsymbol: '',
-    lots: 0	  
+    lots: 0,
+    isIntraday: false // New field for intraday or carryforward
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -20,10 +20,11 @@ function StartGrid({ onClose, onSubmit }) {
   });
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    const { name, value, type, checked } = e.target;
+
     setFormData({
       ...formData,
-      [name]: value
+      [name]: type === 'checkbox' ? checked : value // Handle checkbox
     });
   };
 
@@ -108,17 +109,6 @@ function StartGrid({ onClose, onSubmit }) {
           />
         </div>
         <div className="form-group">
-          <label htmlFor="symboltoken">Symbol Token</label>
-          <input
-            type="number"
-            id="symboltoken"
-            name="symboltoken"
-            value={formData.symboltoken}
-            onChange={handleChange}
-            required
-          />
-        </div>
-        <div className="form-group">
           <label htmlFor="tradingsymbol">Trading Symbol</label>
           <input
             type="text"
@@ -140,6 +130,20 @@ function StartGrid({ onClose, onSubmit }) {
             required
           />
         </div>  
+
+	  { /*<div className="form-group">
+          <label htmlFor="isIntraday">
+            <input
+              type="checkbox"
+              id="isIntraday"
+              name="isIntraday"
+              checked={formData.isIntraday}
+              onChange={handleChange}
+            />
+            Intraday
+          </label>
+        </div>*/ }
+
         <button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Starting...' : 'Start Grid Bot'}</button>
       </form>
     </animated.div>
@@ -147,3 +151,4 @@ function StartGrid({ onClose, onSubmit }) {
 }
 
 export default StartGrid;
+
