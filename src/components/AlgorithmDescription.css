@@ -1,14 +1,28 @@
 .algorithm-description {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
-  padding: 20px;
-  font-family: Arial, sans-serif;
+  padding: 30px;
+  font-family: 'Arial', sans-serif;
+  color: #333;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .algorithm-description h2 {
-  color: #333;
+  color: #2c3e50;
   text-align: center;
+  margin-bottom: 30px;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.algorithm-description h3 {
+  color: #2c3e50;
+  margin-top: 30px;
   margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: bold;
 }
 
 .description {
@@ -18,14 +32,33 @@
 .description p {
   font-size: 18px;
   line-height: 1.6;
-  margin-bottom: 10px;
-  color: #444;
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+.parameters-list {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.parameters-list li {
+  margin-bottom: 15px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.parameters-list strong {
+  color: #3498db;
+  font-weight: bold;
 }
 
 .grid-visualization {
   width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
+  max-width: 700px;
+  margin: 0 auto 30px;
   overflow: hidden;
 }
 
@@ -57,7 +90,7 @@
 .price-line {
   stroke-dasharray: 1000;
   stroke-dashoffset: 1000;
-  animation: drawLine 2s ease-out forwards;
+  animation: drawLine 3s ease-out forwards;
 }
 
 @keyframes fadeIn {
@@ -75,21 +108,61 @@
 }
 
 .buy-point:nth-child(1) {
-  animation-delay: 2s;
+  animation-delay: 3s;
 }
 
 .sell-point:nth-child(1) {
-  animation-delay: 2.2s;
+  animation-delay: 3.3s;
 }
 
 .buy-point:nth-child(2) {
-  animation-delay: 2.4s;
+  animation-delay: 3.6s;
 }
 
 .sell-point:nth-child(2) {
-  animation-delay: 2.6s;
+  animation-delay: 3.9s;
 }
 
 .buy-point:nth-child(3) {
-  animation-delay: 2.8s;
+  animation-delay: 4.2s;
+}
+
+.explanation {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 25px;
+  margin-top: 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.explanation ol, .explanation ul {
+  padding-left: 25px;
+}
+
+.explanation li {
+  margin-bottom: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .algorithm-description {
+    padding: 20px;
+  }
+  
+  .algorithm-description h2 {
+    font-size: 28px;
+  }
+  
+  .algorithm-description h3 {
+    font-size: 22px;
+  }
+  
+  .description p, .explanation li {
+    font-size: 16px;
+  }
+  
+  .grid-visualization {
+    max-width: 100%;
+  }
 }

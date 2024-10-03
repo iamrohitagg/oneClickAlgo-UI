@@ -36,8 +36,9 @@ function StartGrid({ onClose, onSubmit }) {
     const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 seconds timeout
 
     try {
-      const response = await fetch('http://13.54.71.77:5000/start_bot', {
+      const response = await fetch('https://13.54.71.77:5000/start_bot', {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
           'x-api-key': 'Cx1KIizcYmauU25Zhr8JT7a2NbGhrsDw1rcafoAd'

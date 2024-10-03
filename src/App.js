@@ -1,79 +1,73 @@
-import React, { useState } from 'react';
-import './App.css';
-
-// Import components
+import React from 'react';
+import { BrowserRouter as Router, Route, Routes, Navigate, Outlet, useNavigate } from 'react-router-dom';
+import { useAuth } from './hooks/useAuth';
+import Login from './components/Login';
+import Dashboard from './components/Dashboard';
 import StartGrid from './components/StartGrid';
-import CloseAllOpenOrders from './components/CloseAllOpenOrders';
-import CloseAllPositions from './components/CloseAllPositions';
-import OrderHistoryPositions from './components/OrderHistoryPositions';
-import AlgorithmDescription from './components/AlgorithmDescription';
+import Navbar from './components/Navbar';
+import './styles/theme.css';  // Import the new theme CSS
 
-const App = () => {
-  const [activeComponent, setActiveComponent] = useState(null);
-  const [refreshOrderHistory, setRefreshOrderHistory] = useState(false);
+const PrivateRoute = () => {
+  const { isAuthenticated, isLoading } = useAuth();
 
-  const openComponent = (component) => {
-    setActiveComponent(component);
-  };
+  if (isLoading) {
+    return <div className="loading">Loading...</div>;
+  }
 
-  const closeComponent = () => {
-    setActiveComponent(null);
-  };
+  return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;
+};
 
-  const handleComponentSubmit = () => {
-    setActiveComponent(null);
-    setRefreshOrderHistory(prev => !prev);
-  };
-
+const PrivateLayout = ({ onLogout }) => {
   return (
     <div className="app-container">
-      <header>
-        <h1>Grid Bot UI</h1>
-      </header>
-
-      <main>
-        <section className="intro-section">
-          <div className="algorithm-description">
-            <AlgorithmDescription />
-          </div>
-        </section>
-
-        <div className="main-content">
-          <section className="components">
-            <div className="component-button" onClick={() => openComponent('startgrid')}>
-              <h2>Start Grid</h2>
-              <p>Initialize and start a new grid trading bot</p>
-            </div>
-            <div className="component-button" onClick={() => openComponent('closeallopenorders')}>
-              <h2>Close All Open Orders</h2>
-              <p>Cancel all pending orders in the current grid</p>
-            </div>
-            <div className="component-button" onClick={() => openComponent('closeallpositions')}>
-              <h2>Close All Positions</h2>
-              <p>Exit all open positions in the current grid</p>
-            </div>
-          </section>
-
-          <OrderHistoryPositions refresh={refreshOrderHistory} />
-        </div>
-
-        {activeComponent && (
-          <div className="modal">
-            <div className="modal-content">
-              <button className="close-button" onClick={closeComponent}>&times;</button>
-              {activeComponent === 'startgrid' && <StartGrid onClose={closeComponent} onSubmit={handleComponentSubmit} />}
-              {activeComponent === 'closeallopenorders' && <CloseAllOpenOrders onClose={closeComponent} onSubmit={handleComponentSubmit} />}
-              {activeComponent === 'closeallpositions' && <CloseAllPositions onClose={closeComponent} onSubmit={handleComponentSubmit} />}
-            </div>
-          </div>
-        )}
+      <Navbar onLogout={onLogout} />
+      <main className="main-content">
+        <Outlet />
       </main>
-
-      <footer>
-        <p>For token symbols and trading symbols, visit <a href="https://margincalculator.angelbroking.com/OpenAPI_File/files/OpenAPIScripMaster.json" target="_blank" rel="noopener noreferrer">this link</a>.</p>
-      </footer>
     </div>
   );
 };
 
-export default App;
+const App = () => {
+  const { isAuthenticated, logout: authLogout, isLoading } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    const success = await authLogout();
+    if (success) {
+      navigate('/login');
+    }
+  };
+
+  if (isLoading) {
+    return <div className="loading">Loading...</div>;
+  }
+
+  return (
+    <div className="app">
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/" element={<PrivateRoute />}>
+          <Route element={<PrivateLayout onLogout={handleLogout} />}>
+            <Route path="dashboard" element={<Dashboard />} />
+            <Route path="start-grid" element={<StartGrid />} />
+          </Route>
+        </Route>
+        <Route
+          index
+          element={
+            <Navigate to={isAuthenticated ? "/dashboard" : "/login"} replace />
+          }
+        />
+      </Routes>
+    </div>
+  );
+};
+
+const AppWrapper = () => (
+  <Router>
+    <App />
+  </Router>
+);
+
+export default AppWrapper;

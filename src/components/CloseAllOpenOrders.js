@@ -23,7 +23,7 @@ const CloseAllOpenOrders = ({ onClose, onSubmit }) => {
 
     try {	
       console.log(data);    
-      const response = await fetch('http://13.54.71.77:5000/close_all_open_orders', {
+      const response = await fetch('https://13.54.71.77:5000/close_all_open_orders', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

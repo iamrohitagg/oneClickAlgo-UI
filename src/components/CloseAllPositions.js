@@ -23,7 +23,7 @@ const CloseAllPositions = ({ onClose, onSubmit }) => {
     };
 
     try {
-      const response = await fetch('http://13.54.71.77:5000/close_all_positions', {
+      const response = await fetch('https://13.54.71.77:5000/close_all_positions', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
