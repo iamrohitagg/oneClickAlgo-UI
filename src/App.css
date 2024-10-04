@@ -1,3 +1,5 @@
+/* Updated CSS with Binance-like theme */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -7,19 +9,13 @@
 body {
   font-family: Arial, sans-serif;
   line-height: 1.6;
-  color: #333;
-  background-color: #f4f4f4;
+  color: #e0e0e0;  /* Light gray text */
+  background-color: #121212;  /* Binance-like dark background */
 }
 
-.app-container {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-header {
-  background-color: #007bff;
-  color: white;
+header, footer {
+  background-color: #181818; /* Darker header and footer */
+  color: #f0b90b;  /* Binance yellow accent for text */
   text-align: center;
   padding: 1rem 0;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -28,6 +24,23 @@ header {
 header h1 {
   margin: 0;
   font-size: 2rem;
+}
+
+a {
+  color: #f0b90b;  /* Binance yellow for links */
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Container and Main Content */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 main {
@@ -49,11 +62,13 @@ main {
 
 .algorithm-description {
   width: 100%;
-  background-color: white;
+  background-color: #1e1e1e;  /* Dark gray background */
   padding: 2rem;
   border-radius: 8px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   margin-bottom: 2rem;
+  color: #e0e0e0;  /* Light gray text */
+  animation: fadeIn 0.5s ease-in-out;
 }
 
 .main-content {
@@ -72,37 +87,43 @@ main {
 
 .order-history-positions {
   width: 48%;
-  background-color: white;
+  background-color: #1e1e1e;  /* Dark gray background */
   border-radius: 8px;
   padding: 1.5rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  color: #e0e0e0;  /* Light gray text */
 }
 
+/* Component Buttons */
+
 .component-button {
-  background-color: white;
+  background-color: #1e1e1e;  /* Dark background */
   border-radius: 8px;
   padding: 1.5rem;
   text-align: center;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
   cursor: pointer;
+  animation: fadeIn 0.5s ease-in-out;
 }
 
 .component-button:hover {
   transform: translateY(-5px);
   box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
-  background-color: #f8f9fa;
+  background-color: #2a2a2a;  /* Dark hover effect */
 }
 
 .component-button h2 {
   margin-bottom: 0.5rem;
-  color: #007bff;
+  color: #f0b90b;  /* Binance yellow */
 }
 
 .component-button p {
   font-size: 0.9rem;
-  color: #6c757d;
+  color: #e0e0e0;  /* Light gray text */
 }
+
+/* Modal Styles */
 
 .modal {
   position: fixed;
@@ -110,15 +131,16 @@ main {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.8);  /* Darker overlay */
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
+  animation: fadeIn 0.5s ease-in-out;
 }
 
 .modal-content {
-  background-color: white;
+  background-color: #1e1e1e;  /* Dark gray modal */
   padding: 2rem;
   border-radius: 8px;
   max-width: 90%;
@@ -126,6 +148,7 @@ main {
   overflow-y: auto;
   position: relative;
   width: 800px;
+  color: #e0e0e0;  /* Light gray text */
 }
 
 .close-button {
@@ -136,23 +159,25 @@ main {
   background: none;
   border: none;
   cursor: pointer;
-  color: #6c757d;
+  color: #e0e0e0;
   transition: color 0.3s ease;
 }
 
 .close-button:hover {
-  color: #343a40;
+  color: #f0b90b;
 }
 
+/* Footer Styles */
+
 footer {
-  background-color: #333;
-  color: white;
+  background-color: #181818; /* Darker footer */
+  color: #f0b90b;  /* Binance yellow */
   text-align: center;
   padding: 1rem 0;
 }
 
 footer a {
-  color: #007bff;
+  color: #f0b90b;  /* Binance yellow */
   text-decoration: none;
 }
 
@@ -160,22 +185,24 @@ footer a:hover {
   text-decoration: underline;
 }
 
-/* New styles for login component */
+/* Login Form Styles */
+
 .login-container {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background-color: #f4f4f4;
+  background-color: #121212;  /* Binance-like dark background */
 }
 
 .login-form {
-  background-color: white;
+  background-color: #1e1e1e;  /* Dark gray background */
   padding: 2rem;
   border-radius: 8px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   width: 300px;
   transition: all 0.3s ease;
+  animation: fadeIn 0.5s ease-in-out;
 }
 
 .login-form:hover {
@@ -186,28 +213,30 @@ footer a:hover {
 .login-form h2 {
   margin-bottom: 1rem;
   text-align: center;
-  color: #007bff;
+  color: #f0b90b;  /* Binance yellow */
 }
 
 .login-form input {
   width: 100%;
   padding: 0.5rem;
   margin-bottom: 1rem;
-  border: 1px solid #ddd;
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+  border: 1px solid #3a3a3a;  /* Dark gray border */
   border-radius: 4px;
   transition: border-color 0.3s ease;
 }
 
 .login-form input:focus {
-  border-color: #007bff;
+  border-color: #f0b90b;  /* Yellow border on focus */
   outline: none;
 }
 
 .login-form button {
   width: 100%;
   padding: 0.5rem;
-  background-color: #007bff;
-  color: white;
+  background-color: #f0b90b;  /* Binance yellow */
+  color: #000;
   border: none;
   border-radius: 4px;
   cursor: pointer;
@@ -215,8 +244,10 @@ footer a:hover {
 }
 
 .login-form button:hover {
-  background-color: #0056b3;
+  background-color: #d8a700;  /* Slightly darker yellow on hover */
 }
+
+/* Media Queries */
 
 @media (max-width: 768px) {
   .main-content {
@@ -235,6 +266,8 @@ footer a:hover {
     width: 95%;
   }
 }
+
+/* Animations */
 
 @keyframes fadeIn {
   from { opacity: 0; }

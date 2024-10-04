@@ -5,7 +5,8 @@ import Login from './components/Login';
 import Dashboard from './components/Dashboard';
 import StartGrid from './components/StartGrid';
 import Navbar from './components/Navbar';
-import './styles/theme.css';  // Import the new theme CSS
+// import './styles/theme.css';  // Import the new theme CSS
+import './App.css';
 
 const PrivateRoute = () => {
   const { isAuthenticated, isLoading } = useAuth();

@@ -1,43 +1,79 @@
+/* Navbar container */
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  background-color: #f8f9fa;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: #181818;  /* Binance-like dark background */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);  /* Darker shadow for more depth */
 }
 
+/* Navbar left section */
 .navbar-left {
   display: flex;
   align-items: center;
 }
 
 .navbar-left a {
-  margin-right: 1rem; /* Add space between links */
+  margin-right: 1rem;  /* Space between links */
+  color: #f0b90b;  /* Binance yellow for links */
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
 }
 
+.navbar-left a:hover {
+  color: #d8a700;  /* Slightly darker yellow on hover */
+}
+
+/* Navbar right section */
 .navbar-right {
   display: flex;
   align-items: center;
 }
 
+/* Shared link styles */
 .navbar a {
   text-decoration: none;
-  color: #333;
+  color: #f0b90b;  /* Binance yellow for all links */
   font-weight: bold;
   font-size: 1.1rem;
 }
 
 .navbar button {
-  background-color: #007bff;
-  color: white;
+  background-color: #f0b90b;  /* Binance yellow for buttons */
+  color: #000;  /* Dark text on yellow button */
   border: none;
   padding: 0.5rem 1rem;
   border-radius: 4px;
   cursor: pointer;
   font-size: 1rem;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .navbar button:hover {
-  background-color: #0056b3;
+  background-color: #d8a700;  /* Darker yellow on hover */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);  /* Add shadow on hover for depth */
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar-left, .navbar-right {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar-left a, .navbar-right a {
+    margin-bottom: 1rem;
+  }
+
+  .navbar button {
+    margin-top: 1rem;
+  }
 }

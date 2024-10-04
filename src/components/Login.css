@@ -1,47 +1,63 @@
+/* Container for the login form */
 .login-container {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background-color: #f0f2f5;
+  background-color: #121212;  /* Binance dark background */
 }
 
+/* Login form styling */
 .login-form {
-  background-color: white;
+  background-color: #1e1e1e;  /* Dark background for the form */
   padding: 2rem;
   border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);  /* More pronounced shadow for depth */
   width: 100%;
   max-width: 400px;
 }
 
 .login-form h2 {
   text-align: center;
-  color: #1a73e8;
+  color: #f0b90b;  /* Binance yellow for the heading */
   margin-bottom: 1.5rem;
+  font-size: 24px;
 }
 
+/* Input fields styling */
 .login-form input {
   width: 100%;
   padding: 10px;
   margin-bottom: 1rem;
-  border: 1px solid #ccc;
+  background-color: #2a2a2a;  /* Darker input background */
+  border: 1px solid #3a3a3a;  /* Dark gray border */
   border-radius: 4px;
   font-size: 16px;
+  color: #e0e0e0;  /* Light gray text */
+  transition: border-color 0.3s ease;
 }
 
+/* Input focus state */
+.login-form input:focus {
+  border-color: #f0b90b;  /* Yellow border on focus */
+  outline: none;
+}
+
+/* Login button styling */
 .login-form button {
   width: 100%;
   padding: 10px;
-  background-color: #1a73e8;
-  color: white;
+  background-color: #f0b90b;  /* Binance yellow button */
+  color: #000;  /* Dark text on yellow button */
   border: none;
   border-radius: 4px;
   font-size: 16px;
   cursor: pointer;
-  transition: background-color 0.3s;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* Hover effect for the button */
 .login-form button:hover {
-  background-color: #1557b0;
+  background-color: #d8a700;  /* Darker yellow on hover */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);  /* Add shadow on hover */
 }

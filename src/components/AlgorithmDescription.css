@@ -1,60 +1,54 @@
+/* Container for the algorithm description */
 .algorithm-description {
   max-width: 900px;
   margin: 0 auto;
   padding: 30px;
   font-family: 'Arial', sans-serif;
-  color: #333;
-  background-color: #f9f9f9;
+  color: #e0e0e0;  /* Light gray text */
+  background-color: #1e1e1e;  /* Binance dark gray background */
   border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);  /* Soft shadow for depth */
 }
 
-.algorithm-description h2 {
-  color: #2c3e50;
+/* Headings in Binance yellow */
+.algorithm-description h2, .algorithm-description h3 {
+  color: #f0b90b;  /* Binance yellow for headings */
   text-align: center;
   margin-bottom: 30px;
-  font-size: 32px;
+  font-size: 28px;
   font-weight: bold;
 }
 
-.algorithm-description h3 {
-  color: #2c3e50;
-  margin-top: 30px;
-  margin-bottom: 20px;
-  font-size: 24px;
-  font-weight: bold;
-}
-
-.description {
-  margin-bottom: 30px;
-}
-
+/* Text description */
 .description p {
   font-size: 18px;
   line-height: 1.6;
   margin-bottom: 15px;
   text-align: justify;
+  color: #e0e0e0;  /* Light gray for body text */
 }
 
+/* Parameters list */
 .parameters-list {
-  background-color: #ffffff;
+  background-color: #2a2a2a;  /* Darker background for containers */
   border-radius: 8px;
   padding: 20px;
   margin-bottom: 30px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);  /* Soft shadow */
 }
 
 .parameters-list li {
   margin-bottom: 15px;
   font-size: 16px;
   line-height: 1.5;
+  color: #e0e0e0;  /* Light gray text */
 }
 
 .parameters-list strong {
-  color: #3498db;
-  font-weight: bold;
+  color: #f0b90b;  /* Binance yellow for strong elements */
 }
 
+/* Grid visualization */
 .grid-visualization {
   width: 100%;
   max-width: 700px;
@@ -62,35 +56,39 @@
   overflow: hidden;
 }
 
-.grid-visualization svg {
-  display: block;
-  margin: 0 auto;
+/* Custom path for price lines */
+.price-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 3s ease-out forwards;
+  stroke: #42a5f5;  /* Blue price line */
 }
 
-.grid-visualization text {
-  font-size: 12px;
-  font-family: Arial, sans-serif;
+/* Upper and lower limit lines */
+line {
+  stroke-dasharray: 5, 5;
+  stroke-width: 1;
 }
 
-.grid-visualization line {
-  stroke-linecap: round;
+.buy-point, .sell-point {
+  opacity: 0;
+  animation: fadeIn 0.5s ease-out forwards;
 }
 
-.grid-visualization circle {
-  stroke: white;
-  stroke-width: 2;
+/* Green for buy points */
+.buy-point {
+  fill: #4caf50;
+}
+
+/* Red for sell points */
+.sell-point {
+  fill: #f44336;
 }
 
 @keyframes drawLine {
   to {
     stroke-dashoffset: 0;
   }
-}
-
-.price-line {
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
-  animation: drawLine 3s ease-out forwards;
 }
 
 @keyframes fadeIn {
@@ -102,37 +100,13 @@
   }
 }
 
-.buy-point, .sell-point {
-  opacity: 0;
-  animation: fadeIn 0.5s ease-out forwards;
-}
-
-.buy-point:nth-child(1) {
-  animation-delay: 3s;
-}
-
-.sell-point:nth-child(1) {
-  animation-delay: 3.3s;
-}
-
-.buy-point:nth-child(2) {
-  animation-delay: 3.6s;
-}
-
-.sell-point:nth-child(2) {
-  animation-delay: 3.9s;
-}
-
-.buy-point:nth-child(3) {
-  animation-delay: 4.2s;
-}
-
+/* Explanation box */
 .explanation {
-  background-color: #ffffff;
+  background-color: #2a2a2a;  /* Darker background */
   border-radius: 8px;
   padding: 25px;
   margin-top: 30px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);  /* Soft shadow */
 }
 
 .explanation ol, .explanation ul {
@@ -143,25 +117,26 @@
   margin-bottom: 12px;
   font-size: 16px;
   line-height: 1.6;
+  color: #e0e0e0;  /* Light gray text */
 }
 
 @media (max-width: 768px) {
   .algorithm-description {
     padding: 20px;
   }
-  
+
   .algorithm-description h2 {
     font-size: 28px;
   }
-  
+
   .algorithm-description h3 {
     font-size: 22px;
   }
-  
+
   .description p, .explanation li {
     font-size: 16px;
   }
-  
+
   .grid-visualization {
     max-width: 100%;
   }
