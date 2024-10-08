@@ -44,6 +44,34 @@
   outline: none;
 }
 
+/* Centering the checkbox and its label */
+.form-group.intraday-checkbox {
+  display: flex;
+  justify-content: flex-start;  /* Center horizontally */
+  align-items: center;  /* Align vertically */
+  gap: 2px;
+  flex-wrap: wrap;  /* Ensure text wraps to the next line if needed */
+  max-width: 100%;  /* Prevent overflow */
+  
+}
+
+.form-group.intraday-checkbox input[type="checkbox"] {
+  margin-right: 3px;  /* Ensure there is a gap between checkbox and label */
+  width: 13px;
+}
+
+.form-group.intraday-checkbox label {
+  margin: 0;
+  color: #f0b90b;  /* Binance yellow for the label */
+}
+
+.form-group.intraday-info {
+  font-style: italic;  /* Italicize the information text */
+  color: #e0e0e0;  /* Light gray text for better readability */
+  margin-left: 16px;  /* Add spacing to separate from checkbox */
+  font-size: 12px; /* Adjust the font size to fit well */
+}
+
 button[type="submit"] {
   width: 100%;
   padding: 12px;

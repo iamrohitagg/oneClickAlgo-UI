@@ -4,6 +4,7 @@ import { useAuth } from './hooks/useAuth';
 import Login from './components/Login';
 import Dashboard from './components/Dashboard';
 import StartGrid from './components/StartGrid';
+import ActiveGrid from './components/ActiveGrid';
 import Navbar from './components/Navbar';
 // import './styles/theme.css';  // Import the new theme CSS
 import './App.css';
@@ -52,6 +53,7 @@ const App = () => {
           <Route element={<PrivateLayout onLogout={handleLogout} />}>
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="start-grid" element={<StartGrid />} />
+            <Route path="active-bot" element={<ActiveGrid />} />
           </Route>
         </Route>
         <Route

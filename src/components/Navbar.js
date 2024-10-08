@@ -9,7 +9,7 @@ const Navbar = ({ onLogout }) => {
         <Link to="/dashboard">Dashboard</Link>
         <Link to="/start-grid">Trade</Link>
         <Link to="/active-bot">Active</Link>
-        <Link to="/history">History</Link>
+        {/* <Link to="/history">History</Link> */}
       </div>
       <div className="navbar-right">
         <button onClick={onLogout}>Logout</button>

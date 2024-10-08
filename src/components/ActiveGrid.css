@@ -1,0 +1,76 @@
+.grid-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    justify-content: center;  /* Center the grid widgets */
+    background-color: #1e1e1e;  /* Binance-like dark background */
+  }
+  
+  .grid-widget {
+    background-color: #2b2b2b;  /* Slightly darker background for grid widget */
+    border-radius: 10px;
+    padding: 15px;
+    width: 400px;  /* Increased width to prevent content overflow */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);  /* Deeper shadow for more depth */
+    color: #e0e0e0;  /* Light text */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    word-wrap: break-word;  /* Prevent long words from overflowing */
+  }
+  
+  .grid-widget:hover {
+    transform: translateY(-8px);  /* Slight hover effect */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);  /* Increased shadow on hover */
+  }
+  
+  .grid-widget h3 {
+    color: #f0b90b;  /* Binance yellow for heading */
+    font-size: 18px;  /* Reduced font size for the ID */
+    font-weight: 600;  /* Bolder font weight */
+    margin-bottom: 10px;
+  }
+  
+  .grid-widget p {
+    margin: 8px 0;
+    font-size: 14px;  /* Reduced font size for details */
+    font-weight: 400;
+  }
+  
+  .grid-widget p strong {
+    font-weight: 600;  /* Make labels slightly bolder */
+  }
+  
+  .grid-widget details {
+    background-color: #333;  /* Dark background for details */
+    padding: 8px;
+    border-radius: 6px;
+    color: #fff;
+    margin-top: 12px;
+  }
+  
+  .grid-widget summary {
+    cursor: pointer;
+    color: #f0b90b;  /* Yellow color for "Order Book History" */
+    font-size: 14px;  /* Reduced font size */
+    font-weight: 500;
+  }
+  
+  .grid-widget pre {
+    max-height: 120px;  /* Reduced the max height of the order book history */
+    overflow-y: auto;
+    background-color: #1e1e1e;  /* Dark background for the order book */
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: 8px;
+    white-space: pre-wrap;  /* Ensure content wraps within the widget */
+  }
+  
+  .grid-widget pre::-webkit-scrollbar {
+    width: 5px;
+  }
+  
+  .grid-widget pre::-webkit-scrollbar-thumb {
+    background-color: #f0b90b;
+    border-radius: 10px;
+  }
+  

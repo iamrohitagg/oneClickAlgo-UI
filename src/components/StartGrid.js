@@ -132,18 +132,19 @@ function StartGrid({ onClose, onSubmit }) {
           />
         </div>  
 
-	  { /*<div className="form-group">
-          <label htmlFor="isIntraday">
-            <input
-              type="checkbox"
-              id="isIntraday"
-              name="isIntraday"
-              checked={formData.isIntraday}
-              onChange={handleChange}
-            />
-            Intraday
-          </label>
-        </div>*/ }
+        <div className="form-group intraday-checkbox">
+          <input
+            type="checkbox"
+            id="isIntraday"
+            name="isIntraday"
+            checked={formData.isIntraday}
+            onChange={handleChange}
+          />
+          <label htmlFor="isIntraday">Intraday</label>
+          <span className="form-group intraday-info">
+            (Intraday positions are squared off automatically in the last 15 minutes of market hours. This can happen earlier if the market is volatile as per broker.)
+          </span>
+        </div>
 
         <button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Starting...' : 'Start Grid Bot'}</button>
       </form>
@@ -152,4 +153,3 @@ function StartGrid({ onClose, onSubmit }) {
 }
 
 export default StartGrid;
-
