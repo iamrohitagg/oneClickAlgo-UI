@@ -17,13 +17,11 @@
   font-weight: bold;
 }
 
-.form-group {
-  margin-bottom: 20px;  /* Added more spacing for better visual separation */
-}
+
 
 .form-group label {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 0px;
   font-weight: bold;
   color: #f0b90b;  /* Binance yellow for labels */
 }
@@ -37,11 +35,13 @@
   font-size: 16px;
   color: #e0e0e0;  /* Light gray text */
   transition: border-color 0.3s ease;
+  margin-bottom: 0px;
 }
 
 .form-group input:focus {
   border-color: #f0b90b;  /* Yellow border on focus */
   outline: none;
+  margin-bottom: 0px;
 }
 
 /* Centering the checkbox and its label */
@@ -52,7 +52,7 @@
   gap: 2px;
   flex-wrap: wrap;  /* Ensure text wraps to the next line if needed */
   max-width: 100%;  /* Prevent overflow */
-  
+  margin-bottom: 0px;
 }
 
 .form-group.intraday-checkbox input[type="checkbox"] {
@@ -110,3 +110,55 @@ button[type="submit"]:disabled {
     font-size: 16px;
   }
 }
+
+/* Styles for additional form fields when checkboxes are checked */
+.form-group .extra-input {
+  margin-top: 10px;
+  margin-bottom: 0px;
+}
+
+.extra-input input {
+  width: 100%;
+  padding: 10px;
+  background-color: #2a2a2a;  /* Darker background for input fields */
+  border: 1px solid #3a3a3a;  /* Dark gray border for consistency */
+  border-radius: 6px;
+  font-size: 16px;
+  color: #e0e0e0;  /* Light gray text */
+  transition: border-color 0.3s ease;
+}
+
+.extra-input input:focus {
+  border-color: #f0b90b;  /* Yellow border on focus */
+  outline: none;
+}
+
+/* Additional styles for checkboxes and their labels */
+.form-group input[type="checkbox"] {
+  margin-right: 8px;  /* Consistent spacing between checkbox and label */
+  width: 13px;
+
+}
+
+.form-group label {
+  display: inline-block;
+  font-weight: bold;
+  color: #f0b90b;  /* Binance yellow for labels */
+}
+
+/* Error message styles if needed */
+.error-message {
+  color: #ff4d4d;  /* Light red color for errors */
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Form responsiveness */
+@media (max-width: 768px) {
+  .extra-input input {
+    font-size: 14px;  /* Slightly smaller font for mobile */
+  }
+}
+
+
+

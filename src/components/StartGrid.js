@@ -9,7 +9,13 @@ function StartGrid({ onClose, onSubmit }) {
     grids: 0,
     tradingsymbol: '',
     lots: 0,
-    isIntraday: false // New field for intraday or carryforward
+    isIntraday: false,
+    trailUp: false,
+    trailUpValue: 0, // Numeric value for Trail Up
+    stoploss: false,
+    stoplossValue: 0, // Numeric value for Stoploss
+    takeProfit: false,
+    takeProfitValue: 0, // Numeric value for Take Profit
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -24,13 +30,13 @@ function StartGrid({ onClose, onSubmit }) {
 
     setFormData({
       ...formData,
-      [name]: type === 'checkbox' ? checked : value // Handle checkbox
+      [name]: type === 'checkbox' ? checked : value, // Handle checkbox
     });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);	  
+    setIsSubmitting(true);
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 seconds timeout
@@ -41,10 +47,10 @@ function StartGrid({ onClose, onSubmit }) {
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          'x-api-key': 'Cx1KIizcYmauU25Zhr8JT7a2NbGhrsDw1rcafoAd'
+          'x-api-key': 'Cx1KIizcYmauU25Zhr8JT7a2NbGhrsDw1rcafoAd',
         },
         body: JSON.stringify(formData),
-        signal: controller.signal
+        signal: controller.signal,
       });
 
       clearTimeout(timeoutId);
@@ -130,7 +136,7 @@ function StartGrid({ onClose, onSubmit }) {
             onChange={handleChange}
             required
           />
-        </div>  
+        </div>
 
         <div className="form-group intraday-checkbox">
           <input
@@ -141,12 +147,77 @@ function StartGrid({ onClose, onSubmit }) {
             onChange={handleChange}
           />
           <label htmlFor="isIntraday">Intraday</label>
-          <span className="form-group intraday-info">
-            (Intraday positions are squared off automatically in the last 15 minutes of market hours. This can happen earlier if the market is volatile as per broker.)
-          </span>
         </div>
 
-        <button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Starting...' : 'Start Grid Bot'}</button>
+        {/* Trail Up */}
+        <div className="form-group">
+          <input
+            type="checkbox"
+            id="trailUp"
+            name="trailUp"
+            checked={formData.trailUp}
+            onChange={handleChange}
+          />
+          <label htmlFor="trailUp">Trail Up</label>
+          {formData.trailUp && (
+            <input
+              type="number"
+              name="trailUpValue"
+              value={formData.trailUpValue}
+              onChange={handleChange}
+              placeholder="Enter Trail Up value"
+              required
+            />
+          )}
+        </div>
+
+        {/* Stoploss */}
+        <div className="form-group">
+          <input
+            type="checkbox"
+            id="stoploss"
+            name="stoploss"
+            checked={formData.stoploss}
+            onChange={handleChange}
+          />
+          <label htmlFor="stoploss">Stoploss</label>
+          {formData.stoploss && (
+            <input
+              type="number"
+              name="stoplossValue"
+              value={formData.stoplossValue}
+              onChange={handleChange}
+              placeholder="Enter Stoploss value"
+              required
+            />
+          )}
+        </div>
+
+        {/* Take Profit */}
+        <div className="form-group">
+          <input
+            type="checkbox"
+            id="takeProfit"
+            name="takeProfit"
+            checked={formData.takeProfit}
+            onChange={handleChange}
+          />
+          <label htmlFor="takeProfit">Take Profit</label>
+          {formData.takeProfit && (
+            <input
+              type="number"
+              name="takeProfitValue"
+              value={formData.takeProfitValue}
+              onChange={handleChange}
+              placeholder="Enter Take Profit value"
+              required
+            />
+          )}
+        </div>
+
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Starting...' : 'Start Grid Bot'}
+        </button>
       </form>
     </animated.div>
   );
