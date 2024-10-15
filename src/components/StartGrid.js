@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useSpring, animated } from 'react-spring';
-import './StartGrid.css';
+import './StartGrid.css'; // Make sure to have the styles from your previous CSS in this file
 
 function StartGrid({ onClose, onSubmit }) {
   const [formData, setFormData] = useState({
@@ -11,14 +11,17 @@ function StartGrid({ onClose, onSubmit }) {
     lots: 0,
     isIntraday: false,
     trailUp: false,
-    trailUpValue: 0, // Numeric value for Trail Up
+    trailUpValue: 0,
     stoploss: false,
-    stoplossValue: 0, // Numeric value for Stoploss
+    stoplossValue: 0,
     takeProfit: false,
-    takeProfitValue: 0, // Numeric value for Take Profit
+    botType: 'LONG',
+    takeProfitValue: 0,
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showDialog, setShowDialog] = useState(false);
+  const [responseData, setResponseData] = useState(null);
 
   const animation = useSpring({
     from: { opacity: 0, transform: 'translateY(-50px)' },
@@ -27,10 +30,9 @@ function StartGrid({ onClose, onSubmit }) {
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
-
     setFormData({
       ...formData,
-      [name]: type === 'checkbox' ? checked : value, // Handle checkbox
+      [name]: type === 'checkbox' ? checked : value,
     });
   };
 
@@ -39,10 +41,10 @@ function StartGrid({ onClose, onSubmit }) {
     setIsSubmitting(true);
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 seconds timeout
+    const timeoutId = setTimeout(() => controller.abort(), 30000);
 
     try {
-      const response = await fetch('https://13.54.71.77:5000/start_bot', {
+      const response = await fetch('https://13.54.71.77:5000/get_margin_required', {
         method: 'POST',
         credentials: 'include',
         headers: {
@@ -60,19 +62,41 @@ function StartGrid({ onClose, onSubmit }) {
       }
 
       const result = await response.json();
-      console.log('Response from Lambda:', result);
-      alert('Grid bot started successfully! Response: ' + JSON.stringify(result));
-      onSubmit(); // Redirect to OrderHistoryPositions component
+      setResponseData(result);
+      setShowDialog(true);
     } catch (error) {
       if (error.name === 'AbortError') {
-        console.error('Request timed out');
         alert('Request timed out');
       } else {
-        console.error('Error:', error);
-        alert(`Error starting grid bot: ${error.message || 'Unknown error'}`);
+        alert(`Error: ${error.message || 'Unknown error'}`);
       }
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleConfirm = async () => {
+    try {
+      const response = await fetch('https://13.54.71.77:5000/start_bot', {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': 'Cx1KIizcYmauU25Zhr8JT7a2NbGhrsDw1rcafoAd',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+
+      const result = await response.json();
+      alert('Grid bot started successfully! Response: ' + JSON.stringify(result));
+      setShowDialog(false);
+      onSubmit();
+    } catch (error) {
+      alert(`Error starting grid bot: ${error.message || 'Unknown error'}`);
     }
   };
 
@@ -149,7 +173,6 @@ function StartGrid({ onClose, onSubmit }) {
           <label htmlFor="isIntraday">Intraday</label>
         </div>
 
-        {/* Trail Up */}
         <div className="form-group">
           <input
             type="checkbox"
@@ -171,7 +194,6 @@ function StartGrid({ onClose, onSubmit }) {
           )}
         </div>
 
-        {/* Stoploss */}
         <div className="form-group">
           <input
             type="checkbox"
@@ -193,7 +215,6 @@ function StartGrid({ onClose, onSubmit }) {
           )}
         </div>
 
-        {/* Take Profit */}
         <div className="form-group">
           <input
             type="checkbox"
@@ -219,6 +240,17 @@ function StartGrid({ onClose, onSubmit }) {
           {isSubmitting ? 'Starting...' : 'Start Grid Bot'}
         </button>
       </form>
+
+      {showDialog && (
+        <div className="dialog-overlay">
+          <div className="dialog">
+            <h3>Confirm Grid Bot Start</h3>
+            <pre>{JSON.stringify(responseData, null, 2)}</pre>
+            <button onClick={handleConfirm}>Confirm</button>
+            <button onClick={() => setShowDialog(false)}>Cancel</button>
+          </div>
+        </div>
+      )}
     </animated.div>
   );
 }

@@ -7,7 +7,8 @@ const Navbar = ({ onLogout }) => {
     <nav className="navbar">
       <div className="navbar-left">
         <Link to="/dashboard">Dashboard</Link>
-        <Link to="/start-grid">Trade</Link>
+        <Link to="/start-grid">Long Bot</Link>
+        <Link to="/start-short-grid">Short Bot</Link>
         <Link to="/active-bot">Active</Link>
         {/* <Link to="/history">History</Link> */}
       </div>
