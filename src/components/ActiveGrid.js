@@ -9,7 +9,7 @@ function ActiveGrid() {
   useEffect(() => {
     const fetchGridData = async () => {
       try {
-        const response = await fetch('https://13.54.71.77:5000/get_active_grid_data', {
+        const response = await fetch('https://api.oneclickalgo.com/get_active_grid_data', {
           method: 'GET',
           credentials: 'include',
           headers: {

@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'https://13.54.71.77:5000';
+const API_BASE_URL = 'https://api.oneclickalgo.com';
 
 const api = axios.create({
   baseURL: API_BASE_URL,

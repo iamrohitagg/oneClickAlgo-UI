@@ -17,7 +17,7 @@ const OrderHistoryPositions = ({ refresh }) => {
     setLoading(true);
     setError(null);
     try {
-      const response = await axios.get('https://13.54.71.77:5000/get_position');
+      const response = await axios.get('https://api.oneclickalgo.com/get_position');
       setData(response.data);
     } catch (error) {
       console.error('Error fetching data:', error);

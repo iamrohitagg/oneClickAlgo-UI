@@ -44,7 +44,7 @@ function StartGrid({ onClose, onSubmit }) {
     const timeoutId = setTimeout(() => controller.abort(), 30000);
 
     try {
-      const response = await fetch('https://13.54.71.77:5000/get_margin_required', {
+      const response = await fetch('https://api.oneclickalgo.com/get_margin_required', {
         method: 'POST',
         credentials: 'include',
         headers: {
@@ -77,7 +77,7 @@ function StartGrid({ onClose, onSubmit }) {
 
   const handleConfirm = async () => {
     try {
-      const response = await fetch('https://13.54.71.77:5000/start_bot', {
+      const response = await fetch('https://api.oneclickalgo.com/start_bot', {
         method: 'POST',
         credentials: 'include',
         headers: {
