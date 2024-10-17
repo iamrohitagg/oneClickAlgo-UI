@@ -30,4 +30,4 @@ If you encounter any issues or if the changes don't meet your expectations, plea
 
 ## Note
 
-These changes assume that the API endpoint (`http://13.54.71.77:5000/get_position`) is correct and returns data in the expected format. If you're using a different API or if the data format has changed, you may need to update the `fetchData` function in the `OrderHistoryPositions` component accordingly.
+These changes assume that the API endpoint (`https://api.oneclickalgo.com/get_position`) is correct and returns data in the expected format. If you're using a different API or if the data format has changed, you may need to update the `fetchData` function in the `OrderHistoryPositions` component accordingly.

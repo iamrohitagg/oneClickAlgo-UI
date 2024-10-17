@@ -1,17 +1,24 @@
 .start-grid {
-  background-color: #1e1e1e;  /* Binance-like dark gray background */
+  background-color: #1e1e1e;
+  /* Binance-like dark gray background */
   border-radius: 8px;
   padding: 40px;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);  /* Deeper shadow for more depth */
-  max-width: 900px;  /* Increased width to give it more space */
-  width: 80%;  /* Ensure the form takes up 80% of the screen width */
-  margin: 10vh auto;  /* Centers the form vertically and horizontally */
-  color: #e0e0e0;  /* Light gray text */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  /* Deeper shadow for more depth */
+  max-width: 900px;
+  /* Increased width to give it more space */
+  width: 80%;
+  /* Ensure the form takes up 80% of the screen width */
+  margin: 10vh auto;
+  /* Centers the form vertically and horizontally */
+  color: #e0e0e0;
+  /* Light gray text */
 }
 
 .start-grid h2 {
   text-align: center;
-  color: #f0b90b;  /* Binance yellow for heading */
+  color: #f0b90b;
+  /* Binance yellow for heading */
   margin-bottom: 20px;
   font-size: 28px;
   font-weight: bold;
@@ -23,23 +30,28 @@
   display: block;
   margin-bottom: 0px;
   font-weight: bold;
-  color: #f0b90b;  /* Binance yellow for labels */
+  color: #f0b90b;
+  /* Binance yellow for labels */
 }
 
 .form-group input {
   width: 100%;
   padding: 10px;
-  background-color: #2a2a2a;  /* Darker background for input */
-  border: 1px solid #3a3a3a;  /* Dark gray border */
+  background-color: #2a2a2a;
+  /* Darker background for input */
+  border: 1px solid #3a3a3a;
+  /* Dark gray border */
   border-radius: 6px;
   font-size: 16px;
-  color: #e0e0e0;  /* Light gray text */
+  color: #e0e0e0;
+  /* Light gray text */
   transition: border-color 0.3s ease;
   margin-bottom: 0px;
 }
 
 .form-group input:focus {
-  border-color: #f0b90b;  /* Yellow border on focus */
+  border-color: #f0b90b;
+  /* Yellow border on focus */
   outline: none;
   margin-bottom: 0px;
 }
@@ -47,46 +59,61 @@
 /* Centering the checkbox and its label */
 .form-group.intraday-checkbox {
   display: flex;
-  justify-content: flex-start;  /* Center horizontally */
-  align-items: center;  /* Align vertically */
+  justify-content: flex-start;
+  /* Center horizontally */
+  align-items: center;
+  /* Align vertically */
   gap: 2px;
-  flex-wrap: wrap;  /* Ensure text wraps to the next line if needed */
-  max-width: 100%;  /* Prevent overflow */
+  flex-wrap: wrap;
+  /* Ensure text wraps to the next line if needed */
+  max-width: 100%;
+  /* Prevent overflow */
   margin-bottom: 0px;
 }
 
 .form-group.intraday-checkbox input[type="checkbox"] {
-  margin-right: 3px;  /* Ensure there is a gap between checkbox and label */
+  margin-right: 3px;
+  /* Ensure there is a gap between checkbox and label */
   width: 13px;
 }
 
 .form-group.intraday-checkbox label {
   margin: 0;
-  color: #f0b90b;  /* Binance yellow for the label */
+  color: #f0b90b;
+  /* Binance yellow for the label */
 }
 
 .form-group.intraday-info {
-  font-style: italic;  /* Italicize the information text */
-  color: #e0e0e0;  /* Light gray text for better readability */
-  margin-left: 16px;  /* Add spacing to separate from checkbox */
-  font-size: 12px; /* Adjust the font size to fit well */
+  font-style: italic;
+  /* Italicize the information text */
+  color: #e0e0e0;
+  /* Light gray text for better readability */
+  margin-left: 16px;
+  /* Add spacing to separate from checkbox */
+  font-size: 12px;
+  /* Adjust the font size to fit well */
 }
 
 button[type="submit"] {
   width: 100%;
   padding: 12px;
-  background-color: #f0b90b;  /* Binance yellow for button */
-  color: #000;  /* Dark text on yellow button */
+  background-color: #f0b90b;
+  /* Binance yellow for button */
+  color: #000;
+  /* Dark text on yellow button */
   border: none;
   border-radius: 6px;
-  font-size: 18px;  /* Slightly bigger font for better readability */
+  font-size: 18px;
+  /* Slightly bigger font for better readability */
   cursor: pointer;
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 button[type="submit"]:hover {
-  background-color: #d8a700;  /* Slightly darker yellow on hover */
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);  /* Add shadow on hover */
+  background-color: #d8a700;
+  /* Slightly darker yellow on hover */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  /* Add shadow on hover */
 }
 
 button[type="submit"]:disabled {
@@ -120,22 +147,27 @@ button[type="submit"]:disabled {
 .extra-input input {
   width: 100%;
   padding: 10px;
-  background-color: #2a2a2a;  /* Darker background for input fields */
-  border: 1px solid #3a3a3a;  /* Dark gray border for consistency */
+  background-color: #2a2a2a;
+  /* Darker background for input fields */
+  border: 1px solid #3a3a3a;
+  /* Dark gray border for consistency */
   border-radius: 6px;
   font-size: 16px;
-  color: #e0e0e0;  /* Light gray text */
+  color: #e0e0e0;
+  /* Light gray text */
   transition: border-color 0.3s ease;
 }
 
 .extra-input input:focus {
-  border-color: #f0b90b;  /* Yellow border on focus */
+  border-color: #f0b90b;
+  /* Yellow border on focus */
   outline: none;
 }
 
 /* Additional styles for checkboxes and their labels */
 .form-group input[type="checkbox"] {
-  margin-right: 8px;  /* Consistent spacing between checkbox and label */
+  margin-right: 8px;
+  /* Consistent spacing between checkbox and label */
   width: 13px;
 
 }
@@ -143,12 +175,14 @@ button[type="submit"]:disabled {
 .form-group label {
   display: inline-block;
   font-weight: bold;
-  color: #f0b90b;  /* Binance yellow for labels */
+  color: #f0b90b;
+  /* Binance yellow for labels */
 }
 
 /* Error message styles if needed */
 .error-message {
-  color: #ff4d4d;  /* Light red color for errors */
+  color: #ff4d4d;
+  /* Light red color for errors */
   font-size: 14px;
   margin-top: 5px;
 }
@@ -156,9 +190,35 @@ button[type="submit"]:disabled {
 /* Form responsiveness */
 @media (max-width: 768px) {
   .extra-input input {
-    font-size: 14px;  /* Slightly smaller font for mobile */
+    font-size: 14px;
+    /* Slightly smaller font for mobile */
   }
 }
 
+/* StartGrid.css */
 
+.suggestions-list {
+  border: 1px solid #3a3a3a;
+  border-top: none;
+  list-style: none;
+  margin: 0;
+  max-height: 150px;
+  overflow-y: auto;
+  padding: 0;
+  position: absolute;
+  width: 100%;
+  background-color: #2a2a2a;
+  z-index: 1000;
+  border-radius: 0 0 6px 6px;
+}
 
+.suggestions-list li {
+  padding: 8px;
+  color: #e0e0e0;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.suggestions-list li:hover {
+  background-color: #373737;
+}
