@@ -8,6 +8,30 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);  /* Darker shadow for more depth */
 }
 
+.navbar-logged-in-right{
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-toggle{
+  cursor: pointer;
+}
+
+.dropdown-menu {
+  display: flex;
+  position: absolute;
+  flex-direction: column;
+  background-color: #2a2a2a;
+  justify-content: center;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 5px 15px;
+  text-decoration: none;
+  color: black;
+}
+
 /* Navbar left section */
 .navbar-left {
   display: flex;

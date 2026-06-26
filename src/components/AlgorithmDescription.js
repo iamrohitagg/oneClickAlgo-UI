@@ -54,11 +54,11 @@ const AlgorithmDescription = () => {
           <path className="price-line" d="M50 200 Q 150 100 300 250 T 550 150" fill="none" stroke="blue" strokeWidth="2" />
 
           {/* Grid Lines */}
-          <line x1="50" y1="75" x2="550" y2="75" stroke="#ff9800" strokeWidth="1" strokeDasharray="5,5" />
-          <line x1="50" y1="137.5" x2="550" y2="137.5" stroke="#ff9800" strokeWidth="1" strokeDasharray="5,5" />
-          <line x1="50" y1="200" x2="550" y2="200" stroke="#ff9800" strokeWidth="1" strokeDasharray="5,5" />
-          <line x1="50" y1="262.5" x2="550" y2="262.5" stroke="#ff9800" strokeWidth="1" strokeDasharray="5,5" />
-          <line x1="50" y1="325" x2="550" y2="325" stroke="#ff9800" strokeWidth="1" strokeDasharray="5,5" />
+          <line x1="50" y1="75" x2="550" y2="75" stroke="#ff9800" strokeWidth="1" strokeDasharray="5,5" className='grid-line' />
+          <line x1="50" y1="137.5" x2="550" y2="137.5" stroke="#ff9800" strokeWidth="1" strokeDasharray="5,5" className='grid-line' />
+          <line x1="50" y1="200" x2="550" y2="200" stroke="#ff9800" strokeWidth="1" strokeDasharray="5,5" className='grid-line' />
+          <line x1="50" y1="262.5" x2="550" y2="262.5" stroke="#ff9800" strokeWidth="1" strokeDasharray="5,5" className='grid-line' />
+          <line x1="50" y1="325" x2="550" y2="325" stroke="#ff9800" strokeWidth="1" strokeDasharray="5,5" className='grid-line' />
 
           {/* Upper and Lower Limit Labels */}
           <text x="570" y="75" fill="#4caf50">Upper Limit</text>

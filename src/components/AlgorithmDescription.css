@@ -120,6 +120,12 @@ line {
   color: #e0e0e0;  /* Light gray text */
 }
 
+.grid-line {
+  opacity: 0;
+  animation: fadeInGridLine 1s ease forwards;
+  animation-delay: calc(0.5s * var(--index));
+}
+
 @media (max-width: 768px) {
   .algorithm-description {
     padding: 20px;

@@ -20,10 +20,10 @@ const PrivateRoute = () => {
   return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;
 };
 
-const PrivateLayout = ({ onLogout }) => {
+const PrivateLayout = ({ onLogout, navigateToLogin }) => {
   return (
     <div className="app-container">
-      <Navbar onLogout={onLogout} />
+      <Navbar onLogout={onLogout} navigateToLogin={navigateToLogin} />
       <main className="main-content">
         <Outlet />
       </main>
@@ -42,6 +42,10 @@ const App = () => {
     }
   };
 
+  const navigateToLogin = () => {
+    navigate("/login");
+  };
+
   if (isLoading) {
     return <div className="loading">Loading...</div>;
   }
@@ -49,23 +53,33 @@ const App = () => {
   return (
     <div className="app">
       <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/" element={<PrivateRoute />}>
-          <Route element={<PrivateLayout onLogout={handleLogout} />}>
-            <Route path="dashboard" element={<Dashboard />} />
+        <Route element={<PrivateRoute />}>
+          <Route
+            element={
+              <PrivateLayout
+                onLogout={handleLogout}
+                navigateToLogin={navigateToLogin}
+              />
+            }
+          >
             <Route path="start-grid" element={<StartGrid />} />
             <Route path="start-short-grid" element={<StartShortGrid />} />
             <Route path="active-bot" element={<ActiveGrid />} />
-            {/* Redirect any unknown route to the home page */}
-            <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Route>
+        <Route path="/login" element={<Login />} />
         <Route
-          index
           element={
-            <Navigate to={isAuthenticated ? "/dashboard" : "/login"} replace />
+            <PrivateLayout
+              onLogout={handleLogout}
+              navigateToLogin={navigateToLogin}
+            />
           }
-        />
+        >
+          <Route index path="dashboard" element={<Dashboard />} />
+          {/* Redirect any unknown route to the dashboard */}
+          <Route path="*" element={<Navigate to="dashboard" replace />} />
+        </Route>
       </Routes>
     </div>
   );

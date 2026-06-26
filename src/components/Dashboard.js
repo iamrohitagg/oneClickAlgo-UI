@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
-import { getPosition } from '../utils/api';
-import Navbar from './Navbar';
-import AlgorithmDescription from './AlgorithmDescription';
-import CloseAllOpenOrders from './CloseAllOpenOrders';
-import CloseAllPositions from './CloseAllPositions';
-import OrderHistoryPositions from './OrderHistoryPositions';
-import StartGrid from './StartGrid';
+import React, { useState } from "react";
+import { getPosition } from "../utils/api";
+import Navbar from "./Navbar";
+import AlgorithmDescription from "./AlgorithmDescription";
+import CloseAllOpenOrders from "./CloseAllOpenOrders";
+import CloseAllPositions from "./CloseAllPositions";
+import OrderHistoryPositions from "./OrderHistoryPositions";
+import StartGrid from "./StartGrid";
 
 const Dashboard = ({ onLogout }) => {
   const [refresh, setRefresh] = useState(false);
@@ -16,8 +16,6 @@ const Dashboard = ({ onLogout }) => {
 
   return (
     <div className="dashboard">
-      
-      
       <div className="dashboard-components">
         <AlgorithmDescription />
         {/* <StartGrid onSubmit={handleRefresh} />
